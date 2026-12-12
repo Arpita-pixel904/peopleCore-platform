@@ -1,9 +1,3 @@
-databases:
-  - name: peoplecore-db
-    databaseName: peoplecore
-    user: peoplecore_admin
-    plan: free
-
 services:
   - type: web
     name: peoplecore-analytics
@@ -30,10 +24,6 @@ services:
         value: production
       - key: USE_MEMORY_DB
         value: "true"
-      - key: DATABASE_URL
-        fromDatabase:
-          name: peoplecore-db
-          property: connectionString
       - key: JWT_SECRET
         generateValue: true
       - key: CORS_ORIGIN
