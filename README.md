@@ -11,6 +11,7 @@ Repository: [Arpita-pixel904/peopleCore-platform](https://github.com/Arpita-pixe
 - [x] **Assessment 04 — Authentication, RBAC & HR Data Security**: Salted `scrypt` password hashing, JWT Bearer auth, horizontal privilege protection, compensation masking, and security audit logs (`docs/assessment-04-security.md`).
 - [x] **Assessment 05 — Policy Ingestion & HR Knowledge Retrieval (RAG)**: Section-level policy chunking, hybrid vector/keyword retrieval, role-filtered access boundaries, and cited policy answers (`docs/assessment-05-rag-knowledge.md`).
 - [x] **Assessment 06 — AI Guardrails, Grounding & Policy Verification**: Prompt injection filtering, cross-employee PII isolation, human-in-the-loop mutation blocks, and strict citation verification (`docs/assessment-06-ai-guardrails.md`).
+- [x] **Assessment 07 — Asynchronous Workforce Workflows & Event Processing**: Idempotent event queue, onboarding/leave/payroll background workers, retry policy, and Dead-Letter Queue replay (`docs/assessment-07-async-workflows.md`).
 
 ## Quick Start
 
