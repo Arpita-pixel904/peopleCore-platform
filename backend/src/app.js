@@ -6,6 +6,7 @@ import employeesRouter from './routes/employees.js';
 import attendanceRouter from './routes/attendance.js';
 import leavesRouter from './routes/leaves.js';
 import payrollRouter from './routes/payroll.js';
+import policiesRouter from './routes/policies.js';
 import aiRouter from './routes/ai.js';
 import { store } from './store/memoryStore.js';
 
@@ -27,6 +28,7 @@ app.use('/api/v1/employees', employeesRouter);
 app.use('/api/v1/attendance', attendanceRouter);
 app.use('/api/v1/leaves', leavesRouter);
 app.use('/api/v1/payroll', payrollRouter);
+app.use('/api/v1/policies', policiesRouter);
 app.use('/api/v1/ai', aiRouter);
 
 app.get('/api/v1/audit-logs', authorizeRoles('HR_OFFICER', 'ADMIN'), (req, res) => {
