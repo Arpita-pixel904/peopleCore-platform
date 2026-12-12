@@ -17,6 +17,7 @@ Repository: [Arpita-pixel904/peopleCore-platform](https://github.com/Arpita-pixe
 - [x] **Assessment 10 — Observability, Audit Logging & Evaluation Metrics**: Correlation ID tracing, structured request logs, p50/p95 latency telemetry, and AI grounding evaluation metrics (`docs/assessment-10-observability.md`).
 - [x] **Assessment 11 — End-to-End Frontend-to-Backend Live Integration**: Typed Next.js API client wired to Express routes with environment-driven CORS allowlist and offline fallback (`docs/assessment-11-e2e-integration.md`).
 - [x] **Assessment 12 — Docker Containerization & Multi-Service Orchestration**: Multi-stage Dockerfiles and `docker-compose.yml` orchestrating PostgreSQL, FastAPI analytics, Express API, and Next.js UI (`docs/assessment-12-docker.md`).
+- [x] **Assessment 13 — CI/CD Pipeline with GitHub Actions**: Automated multi-service test, build, and Docker Compose validation pipeline in `.github/workflows/ci-cd.yml` (`docs/assessment-13-cicd.md`).
 
 
 ## Quick Start
