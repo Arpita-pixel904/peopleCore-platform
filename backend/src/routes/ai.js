@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import { aiQuerySchema } from '../validators/schemas.js';
 import { generateGroundedHrResponse } from '../services/llmOrchestrator.js';
+import { logAudit } from '../store/memoryStore.js';
 
 const router = Router();
 
@@ -15,9 +16,18 @@ router.post('/assist', async (req, res) => {
   try {
     const result = await generateGroundedHrResponse({
       employeeId: parsed.data.employeeId,
+      requesterId: req.user.id,
+      requesterRole: req.user.role,
       prompt: parsed.data.prompt,
       simulateFailure,
     });
+
+    if (result.mode === 'GUARDRAIL_BLOCKED') {
+      logAudit(req.user.id, 'AI_GUARDRAIL_TRIGGERED', parsed.data.employeeId, {
+        code: result.guardrailCode,
+      });
+    }
+
     res.json({ data: result });
   } catch (err) {
     if (err.message === 'EMPLOYEE_NOT_FOUND') {
