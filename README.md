@@ -13,6 +13,7 @@ Repository: [Arpita-pixel904/peopleCore-platform](https://github.com/Arpita-pixe
 - [x] **Assessment 06 — AI Guardrails, Grounding & Policy Verification**: Prompt injection filtering, cross-employee PII isolation, human-in-the-loop mutation blocks, and strict citation verification (`docs/assessment-06-ai-guardrails.md`).
 - [x] **Assessment 07 — Asynchronous Workforce Workflows & Event Processing**: Idempotent event queue, onboarding/leave/payroll background workers, retry policy, and Dead-Letter Queue replay (`docs/assessment-07-async-workflows.md`).
 - [x] **Assessment 08 — Python / FastAPI Workforce Analytics & Payroll Forecasting**: FastAPI analytics microservice with Pydantic validation, attrition risk scoring, and multi-month payroll spend projections (`docs/assessment-08-python-analytics.md`).
+- [x] **Assessment 09 — Backend-to-Python Service Integration & Resilience**: Timeout/retry HTTP client connecting Express to FastAPI with automatic degraded-mode fallback (`docs/assessment-09-service-integration.md`).
 
 
 ## Quick Start
