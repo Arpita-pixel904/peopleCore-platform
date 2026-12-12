@@ -1,6 +1,7 @@
 import express from 'express';
 import cors from 'cors';
 import { authenticate, authorizeRoles } from './middleware/authRbac.js';
+import { requestTelemetryMiddleware } from './observability/telemetry.js';
 import authRouter from './routes/auth.js';
 import employeesRouter from './routes/employees.js';
 import attendanceRouter from './routes/attendance.js';
@@ -9,6 +10,7 @@ import payrollRouter from './routes/payroll.js';
 import policiesRouter from './routes/policies.js';
 import workflowsRouter from './routes/workflows.js';
 import analyticsRouter from './routes/analytics.js';
+import observabilityRouter from './routes/observability.js';
 import aiRouter from './routes/ai.js';
 import { store } from './store/memoryStore.js';
 
@@ -16,9 +18,10 @@ const app = express();
 
 app.use(cors());
 app.use(express.json());
+app.use(requestTelemetryMiddleware);
 
 app.get('/health', (req, res) => {
-  res.json({ status: 'ok', service: 'peoplecore-backend' });
+  res.json({ status: 'ok', service: 'peoplecore-backend', requestId: req.requestId });
 });
 
 // Public auth endpoint
@@ -33,6 +36,7 @@ app.use('/api/v1/payroll', payrollRouter);
 app.use('/api/v1/policies', policiesRouter);
 app.use('/api/v1/workflows', workflowsRouter);
 app.use('/api/v1/analytics', analyticsRouter);
+app.use('/api/v1/observability', observabilityRouter);
 app.use('/api/v1/ai', aiRouter);
 
 app.get('/api/v1/audit-logs', authorizeRoles('HR_OFFICER', 'ADMIN'), (req, res) => {

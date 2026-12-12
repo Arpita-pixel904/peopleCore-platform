@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { aiQuerySchema } from '../validators/schemas.js';
 import { generateGroundedHrResponse } from '../services/llmOrchestrator.js';
 import { logAudit } from '../store/memoryStore.js';
+import { telemetry } from '../observability/telemetry.js';
 
 const router = Router();
 
@@ -12,6 +13,7 @@ router.post('/assist', async (req, res) => {
   }
 
   const simulateFailure = req.header('x-simulate-ai-failure') === 'true';
+  const start = performance.now();
 
   try {
     const result = await generateGroundedHrResponse({
@@ -20,6 +22,14 @@ router.post('/assist', async (req, res) => {
       requesterRole: req.user.role,
       prompt: parsed.data.prompt,
       simulateFailure,
+    });
+
+    const latencyMs = performance.now() - start;
+    telemetry.recordAiEvaluation({
+      query: parsed.data.prompt,
+      grounded: result.grounded,
+      guardrailCode: result.guardrailCode || 'VERIFIED',
+      latencyMs,
     });
 
     if (result.mode === 'GUARDRAIL_BLOCKED') {
