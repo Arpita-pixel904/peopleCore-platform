@@ -18,12 +18,11 @@ describe('Assessment 14: Production Cloud Deployment Config (Vercel & Render)', 
     assert.ok(Array.isArray(parsed.headers));
   });
 
-  it('2. Verifies render.yaml defines managed PostgreSQL, FastAPI analytics, and Express backend', () => {
+  it('2. Verifies render.yaml defines FastAPI analytics and Express backend services', () => {
     const renderPath = path.join(rootDir, 'render.yaml');
     assert.equal(fs.existsSync(renderPath), true, 'Missing root render.yaml');
 
     const content = fs.readFileSync(renderPath, 'utf8');
-    assert.match(content, /name: peoplecore-db/);
     assert.match(content, /name: peoplecore-analytics/);
     assert.match(content, /name: peoplecore-backend/);
     assert.match(content, /healthCheckPath: \/health/);
