@@ -1,0 +1,31 @@
+import express from 'express';
+import cors from 'cors';
+import { authenticate } from './middleware/authRbac.js';
+import employeesRouter from './routes/employees.js';
+import attendanceRouter from './routes/attendance.js';
+import leavesRouter from './routes/leaves.js';
+import payrollRouter from './routes/payroll.js';
+import aiRouter from './routes/ai.js';
+import { store } from './store/memoryStore.js';
+
+const app = express();
+
+app.use(cors());
+app.use(express.json());
+
+app.get('/health', (req, res) => {
+  res.json({ status: 'ok', service: 'peoplecore-backend' });
+});
+
+app.use('/api/v1', authenticate);
+app.use('/api/v1/employees', employeesRouter);
+app.use('/api/v1/attendance', attendanceRouter);
+app.use('/api/v1/leaves', leavesRouter);
+app.use('/api/v1/payroll', payrollRouter);
+app.use('/api/v1/ai', aiRouter);
+
+app.get('/api/v1/audit-logs', (req, res) => {
+  res.json({ data: store.auditLogs });
+});
+
+export default app;

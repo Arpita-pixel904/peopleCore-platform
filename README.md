@@ -1,11 +1,16 @@
 # PeopleCore — Employee Lifecycle, Attendance, Leave & Payroll Platform
 
-Enterprise HRMS platform built with **Next.js (TypeScript)**, **Node.js/Express**, **Python/FastAPI**, and **PostgreSQL**.
+Enterprise HRMS platform built with **Next.js (TypeScript)**, **Node.js/Express (ES Modules)**, **Python/FastAPI**, and **PostgreSQL**.
+
+Repository: [Arpita-pixel904/peopleCore-platform](https://github.com/Arpita-pixel904/peopleCore-platform)
 
 ## Completed Assessments
 - [x] **Assessment 01 — HRMS Frontend & AI UX**: Employee self-service dashboard, role-based leave approvals, payslip & performance views, and toggleable AI HR Assistant (`docs/assessment-01-frontend.md`).
+- [x] **Assessment 02 — HRMS Backend APIs & LLM Orchestration**: Express REST APIs with Zod validation, RBAC authorization, payroll calculation, audit logs, and grounded AI assistant with fallback (`docs/assessment-02-backend-apis.md`).
 
-## Quick Start (Frontend)
+## Quick Start
+
+### 1. Frontend
 ```bash
 cd frontend
 npm install
