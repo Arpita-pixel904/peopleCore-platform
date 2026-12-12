@@ -1,6 +1,7 @@
 import express from 'express';
 import cors from 'cors';
-import { authenticate } from './middleware/authRbac.js';
+import { authenticate, authorizeRoles } from './middleware/authRbac.js';
+import authRouter from './routes/auth.js';
 import employeesRouter from './routes/employees.js';
 import attendanceRouter from './routes/attendance.js';
 import leavesRouter from './routes/leaves.js';
@@ -17,6 +18,10 @@ app.get('/health', (req, res) => {
   res.json({ status: 'ok', service: 'peoplecore-backend' });
 });
 
+// Public auth endpoint
+app.use('/api/v1/auth', authRouter);
+
+// Protected HRMS endpoints
 app.use('/api/v1', authenticate);
 app.use('/api/v1/employees', employeesRouter);
 app.use('/api/v1/attendance', attendanceRouter);
@@ -24,7 +29,7 @@ app.use('/api/v1/leaves', leavesRouter);
 app.use('/api/v1/payroll', payrollRouter);
 app.use('/api/v1/ai', aiRouter);
 
-app.get('/api/v1/audit-logs', (req, res) => {
+app.get('/api/v1/audit-logs', authorizeRoles('HR_OFFICER', 'ADMIN'), (req, res) => {
   res.json({ data: store.auditLogs });
 });
 

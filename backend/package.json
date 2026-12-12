@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "node --watch src/server.js",
     "start": "node src/server.js",
-    "test": "node --test src/__tests__/backend.test.js src/__tests__/repository.test.js"
+    "test": "node --test src/__tests__/backend.test.js src/__tests__/repository.test.js src/__tests__/security.test.js"
   },
   "dependencies": {
     "cors": "^2.8.5",
