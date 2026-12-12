@@ -1,0 +1,47 @@
+databases:
+  - name: peoplecore-db
+    databaseName: peoplecore
+    user: peoplecore_admin
+    plan: free
+
+services:
+  - type: web
+    name: peoplecore-analytics
+    runtime: python
+    rootDir: analytics-service
+    plan: free
+    buildCommand: pip install --upgrade pip && pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+
+  - type: web
+    name: peoplecore-backend
+    runtime: node
+    rootDir: backend
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: USE_MEMORY_DB
+        value: "true"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: peoplecore-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CORS_ORIGIN
+        value: https://peoplecore-platform.vercel.app
+      - key: ANALYTICS_SERVICE_URL
+        fromService:
+          type: web
+          name: peoplecore-analytics
+          property: hostport
+      - key: AI_PROVIDER
+        value: mock

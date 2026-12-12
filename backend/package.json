@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "node --watch src/server.js",
     "start": "node src/server.js",
-    "test": "node --test src/__tests__/backend.test.js src/__tests__/repository.test.js src/__tests__/security.test.js src/__tests__/rag.test.js src/__tests__/guardrails.test.js src/__tests__/workflows.test.js src/__tests__/analyticsIntegration.test.js src/__tests__/observability.test.js src/__tests__/dockerConfig.test.js src/__tests__/ciPipeline.test.js"
+    "test": "node --test src/__tests__/backend.test.js src/__tests__/repository.test.js src/__tests__/security.test.js src/__tests__/rag.test.js src/__tests__/guardrails.test.js src/__tests__/workflows.test.js src/__tests__/analyticsIntegration.test.js src/__tests__/observability.test.js src/__tests__/dockerConfig.test.js src/__tests__/ciPipeline.test.js src/__tests__/deploymentConfig.test.js src/__tests__/capstoneE2E.test.js"
   },
   "dependencies": {
     "cors": "^2.8.5",

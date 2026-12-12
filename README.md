@@ -18,7 +18,8 @@ Repository: [Arpita-pixel904/peopleCore-platform](https://github.com/Arpita-pixe
 - [x] **Assessment 11 — End-to-End Frontend-to-Backend Live Integration**: Typed Next.js API client wired to Express routes with environment-driven CORS allowlist and offline fallback (`docs/assessment-11-e2e-integration.md`).
 - [x] **Assessment 12 — Docker Containerization & Multi-Service Orchestration**: Multi-stage Dockerfiles and `docker-compose.yml` orchestrating PostgreSQL, FastAPI analytics, Express API, and Next.js UI (`docs/assessment-12-docker.md`).
 - [x] **Assessment 13 — CI/CD Pipeline with GitHub Actions**: Automated multi-service test, build, and Docker Compose validation pipeline in `.github/workflows/ci-cd.yml` (`docs/assessment-13-cicd.md`).
-
+- [x] **Assessment 14 — Production Deployment Configuration**: Vercel (`frontend/vercel.json`) and Render Blueprint (`render.yaml`) configs for multi-service cloud hosting (`docs/assessment-14-deployment.md`).
+- [x] **Assessment 15 — Final Capstone Release & End-to-End Verification**: Full lifecycle E2E smoke test suite and live cloud deployment verification (`docs/assessment-15-capstone-release.md`).
 
 ## Quick Start
 
