@@ -7,6 +7,7 @@ Repository: [Arpita-pixel904/peopleCore-platform](https://github.com/Arpita-pixe
 ## Completed Assessments
 - [x] **Assessment 01 — HRMS Frontend & AI UX**: Employee self-service dashboard, role-based leave approvals, payslip & performance views, and toggleable AI HR Assistant (`docs/assessment-01-frontend.md`).
 - [x] **Assessment 02 — HRMS Backend APIs & LLM Orchestration**: Express REST APIs with Zod validation, RBAC authorization, payroll calculation, audit logs, and grounded AI assistant with fallback (`docs/assessment-02-backend-apis.md`).
+- [x] **Assessment 03 — Relational Database Schema & Repository Layer**: PostgreSQL DDL schema, seed script, indexes, parameterized repository queries, and atomic transaction rollback handling (`docs/assessment-03-database.md`).
 
 ## Quick Start
 
