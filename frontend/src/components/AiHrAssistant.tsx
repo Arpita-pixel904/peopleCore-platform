@@ -1,9 +1,12 @@
 'use client';
 
 import React, { useState } from 'react';
+import { askAiAssistantApi } from '@/lib/apiClient';
+import { Role } from '@/lib/mockHrmsData';
 
 interface AiHrAssistantProps {
   enabled: boolean;
+  role?: Role;
   leaveBalance: number;
   latestNetPay: number;
 }
@@ -14,7 +17,12 @@ interface Message {
   source?: string;
 }
 
-export default function AiHrAssistant({ enabled, leaveBalance, latestNetPay }: AiHrAssistantProps) {
+export default function AiHrAssistant({
+  enabled,
+  role = 'EMPLOYEE',
+  leaveBalance,
+  latestNetPay,
+}: AiHrAssistantProps) {
   const [query, setQuery] = useState('');
   const [loading, setLoading] = useState(false);
   const [messages, setMessages] = useState<Message[]>([
@@ -33,7 +41,7 @@ export default function AiHrAssistant({ enabled, leaveBalance, latestNetPay }: A
     );
   }
 
-  const handleAsk = (e: React.FormEvent) => {
+  const handleAsk = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!query.trim()) return;
 
@@ -42,22 +50,35 @@ export default function AiHrAssistant({ enabled, leaveBalance, latestNetPay }: A
     setQuery('');
     setLoading(true);
 
-    setTimeout(() => {
-      const lower = userPrompt.toLowerCase();
-      let reply = 'I grounded this answer in PeopleCore HR Policy v2.4. Please contact HR for custom exceptions.';
-      let source = 'HR Policy Handbook §1.2';
-
-      if (lower.includes('leave') || lower.includes('balance')) {
-        reply = `You currently have ${leaveBalance} paid leaves remaining for the 2026 cycle.`;
-        source = 'Leave Ledger DB (Verified)';
-      } else if (lower.includes('pay') || lower.includes('salary') || lower.includes('payslip')) {
-        reply = `Your latest processed net pay is ₹${latestNetPay.toLocaleString('en-IN')} after standard PF and TDS deductions.`;
-        source = 'Payroll Run Nov-2026';
-      }
-
-      setMessages((prev) => [...prev, { sender: 'ai', text: reply, source }]);
+    const liveResult = await askAiAssistantApi(userPrompt, role, 'EMP-001');
+    if (liveResult) {
+      setMessages((prev) => [
+        ...prev,
+        {
+          sender: 'ai',
+          text: liveResult.answer,
+          source: liveResult.sources.join(', ') || 'PeopleCore Live API',
+        },
+      ]);
       setLoading(false);
-    }, 300);
+      return;
+    }
+
+    // Deterministic offline fallback
+    const lower = userPrompt.toLowerCase();
+    let reply = 'I grounded this answer in PeopleCore HR Policy v2.4. Please contact HR for custom exceptions.';
+    let source = 'HR Policy Handbook §1.2 (Offline Fallback)';
+
+    if (lower.includes('leave') || lower.includes('balance')) {
+      reply = `You currently have ${leaveBalance} paid leaves remaining for the 2026 cycle.`;
+      source = 'Leave Ledger DB (Verified)';
+    } else if (lower.includes('pay') || lower.includes('salary') || lower.includes('payslip')) {
+      reply = `Your latest processed net pay is ₹${latestNetPay.toLocaleString('en-IN')} after standard PF and TDS deductions.`;
+      source = 'Payroll Run Nov-2026';
+    }
+
+    setMessages((prev) => [...prev, { sender: 'ai', text: reply, source }]);
+    setLoading(false);
   };
 
   return (

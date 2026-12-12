@@ -15,6 +15,7 @@ Repository: [Arpita-pixel904/peopleCore-platform](https://github.com/Arpita-pixe
 - [x] **Assessment 08 — Python / FastAPI Workforce Analytics & Payroll Forecasting**: FastAPI analytics microservice with Pydantic validation, attrition risk scoring, and multi-month payroll spend projections (`docs/assessment-08-python-analytics.md`).
 - [x] **Assessment 09 — Backend-to-Python Service Integration & Resilience**: Timeout/retry HTTP client connecting Express to FastAPI with automatic degraded-mode fallback (`docs/assessment-09-service-integration.md`).
 - [x] **Assessment 10 — Observability, Audit Logging & Evaluation Metrics**: Correlation ID tracing, structured request logs, p50/p95 latency telemetry, and AI grounding evaluation metrics (`docs/assessment-10-observability.md`).
+- [x] **Assessment 11 — End-to-End Frontend-to-Backend Live Integration**: Typed Next.js API client wired to Express routes with environment-driven CORS allowlist and offline fallback (`docs/assessment-11-e2e-integration.md`).
 
 
 ## Quick Start

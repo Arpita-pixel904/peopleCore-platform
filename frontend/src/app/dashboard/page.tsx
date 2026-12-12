@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Navbar from '@/components/Navbar';
 import LeaveModal from '@/components/LeaveModal';
 import AiHrAssistant from '@/components/AiHrAssistant';
@@ -11,15 +11,31 @@ import {
   LeaveRequest,
   Role,
 } from '@/lib/mockHrmsData';
+import { fetchLeavesFromApi, submitLeaveDecisionToApi } from '@/lib/apiClient';
 
 export default function DashboardPage() {
   const [role, setRole] = useState<Role>('EMPLOYEE');
   const [aiEnabled, setAiEnabled] = useState<boolean>(true);
+  const [apiConnected, setApiConnected] = useState<boolean>(false);
   const [checkedIn, setCheckedIn] = useState<boolean>(false);
   const [checkInTime, setCheckInTime] = useState<string | null>(null);
   const [leaves, setLeaves] = useState<LeaveRequest[]>(INITIAL_LEAVES);
   const [isLeaveModalOpen, setIsLeaveModalOpen] = useState<boolean>(false);
   const [leaveBalance, setLeaveBalance] = useState<number>(14);
+
+  useEffect(() => {
+    let active = true;
+    fetchLeavesFromApi(role).then((res) => {
+      if (!active) return;
+      setApiConnected(res.live);
+      if (res.live) {
+        setLeaves(res.data);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, [role]);
 
   const handleAttendanceToggle = () => {
     if (!checkedIn) {
@@ -34,8 +50,9 @@ export default function DashboardPage() {
     setLeaves((prev) => [newLeave, ...prev]);
   };
 
-  const handleApproveReject = (id: string, decision: 'APPROVED' | 'REJECTED') => {
+  const handleApproveReject = async (id: string, decision: 'APPROVED' | 'REJECTED') => {
     if (role !== 'MANAGER' && role !== 'HR_OFFICER' && role !== 'ADMIN') return;
+    await submitLeaveDecisionToApi(id, decision, role);
     setLeaves((prev) =>
       prev.map((lv) => {
         if (lv.id === id && lv.status === 'PENDING') {
@@ -63,7 +80,14 @@ export default function DashboardPage() {
 
       <main className="max-w-7xl w-full mx-auto p-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2 space-y-6">
-          {/* Top KPI & Attendance Bar */}
+          {/* Connection Status & KPI Bar */}
+          <div className="flex items-center justify-between bg-white px-4 py-2 rounded-lg border text-xs">
+            <span className="text-slate-600">Backend Integration Mode:</span>
+            <span className={apiConnected ? 'text-emerald-600 font-semibold' : 'text-amber-600 font-semibold'}>
+              {apiConnected ? 'Connected to Live API' : 'Offline Fallback Active'}
+            </span>
+          </div>
+
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div className="bg-white p-4 rounded-lg border shadow-sm">
               <p className="text-xs text-slate-500">Attendance Status</p>
@@ -211,6 +235,7 @@ export default function DashboardPage() {
         <div className="lg:col-span-1">
           <AiHrAssistant
             enabled={aiEnabled}
+            role={role}
             leaveBalance={leaveBalance}
             latestNetPay={SAMPLE_PAYSLIPS[0].netPay}
           />
